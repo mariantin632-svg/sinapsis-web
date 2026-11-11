@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const VISIBLES = [
-  { slug: 'kine-inicio', nombre: 'KINE INICIO', precio: '$149.000', pdf: '/planes/pdf/plan-kine-inicio-5.pdf' },
+  { slug: 'kine-inicio', nombre: 'KINE INICIO', precio: '$135.000', pdf: '/planes/pdf/plan-kine-inicio-5.pdf' },
   { slug: 'kine-10', nombre: 'KINE 10', precio: '$269.000', pdf: '/planes/pdf/plan-kine-10.pdf' },
   { slug: 'osteo-4', nombre: 'OSTEO 4', precio: '$199.000', pdf: '/planes/pdf/plan-osteo-4.pdf' },
   { slug: 'evaluacion-postural', nombre: 'EVALUACIÓN POSTURAL', precio: '$55.000', pdf: '/planes/pdf/evaluacion-postural.pdf' },

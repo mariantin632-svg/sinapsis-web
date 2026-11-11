@@ -14,11 +14,11 @@
         "periodo": "unico",
         "label": "5 sesiones",
         "sesiones": "5 sesiones de kinesiología + evaluación inicial",
-        "total": 149000,
-        "equiv_valor": 24833,
+        "total": 135000,
+        "equiv_valor": 27000,
         "equiv_label": "/sesión",
-        "ahorro_label": "$31.000 off",
-        "tarjeta_1pago": 163900
+        "ahorro_label": "$15.000 off",
+        "tarjeta_1pago": 148500
       }
     ],
     "incluye": [
@@ -430,7 +430,7 @@
         "total": 679000,
         "equiv_valor": 113166,
         "equiv_label": "/mes",
-        "ahorro_label": "10% off",
+        "ahorro_label": "$15.000 off",
         "tarjeta_1pago": 746900
       }
     ],
