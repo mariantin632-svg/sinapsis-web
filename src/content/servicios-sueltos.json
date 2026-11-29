@@ -47,7 +47,7 @@
     "slug": "consulta-traumatologica",
     "nombre": "Consulta traumatológica",
     "modalidades": [
-      { "tipo": "presencial", "precio": 30000 }
+      { "tipo": "presencial", "precio": 35000 }
     ],
     "descripcion": "Evaluación con médico traumatólogo."
   },
