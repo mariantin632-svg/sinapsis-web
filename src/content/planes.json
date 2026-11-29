@@ -116,6 +116,7 @@
   },
   {
     "slug": "evaluacion-postural",
+    "oculto": true,
     "nombre": "EVALUACIÓN POSTURAL",
     "orden": 4,
     "tipo": "finito",
@@ -164,6 +165,7 @@
   },
   {
     "slug": "evaluacion-deportiva",
+    "oculto": true,
     "nombre": "EVALUACIÓN DEPORTIVA",
     "orden": 5,
     "tipo": "finito",
@@ -212,6 +214,7 @@
   },
   {
     "slug": "evaluacion-nutricional",
+    "oculto": true,
     "nombre": "EVALUACIÓN NUTRICIONAL",
     "orden": 6,
     "tipo": "finito",

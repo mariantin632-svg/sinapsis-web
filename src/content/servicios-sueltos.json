@@ -18,6 +18,32 @@
     "descripcion": "Sesión de osteopatía."
   },
   {
+    "slug": "rpg",
+    "nombre": "RPG · Reeducación postural",
+    "modalidades": [
+      { "tipo": "presencial", "precio": 30000 }
+    ],
+    "descripcion": "Reeducación postural con un trabajo personalizado y acompañado por tu kinesiólogo."
+  },
+  {
+    "slug": "masajes",
+    "nombre": "Masajes",
+    "modalidades": [
+      { "tipo": "presencial", "precio": 30000 }
+    ],
+    "descripcion": "Sesión de masajes."
+  },
+  {
+    "slug": "drenaje-linfatico",
+    "nombre": "Drenaje linfático manual",
+    "modalidades": [
+      { "tipo": "presencial", "etiqueta": "1 zona", "precio": 40000 },
+      { "tipo": "presencial", "etiqueta": "2 zonas", "precio": 45000 },
+      { "tipo": "presencial", "etiqueta": "3 zonas", "precio": 50000 }
+    ],
+    "descripcion": "Sesión de drenaje linfático manual, según las zonas a trabajar."
+  },
+  {
     "slug": "consulta-traumatologica",
     "nombre": "Consulta traumatológica",
     "modalidades": [

@@ -5,9 +5,6 @@ const PAGES = [
   { path: '/planes', name: 'Planes index' },
   { path: '/planes/kine-inicio', name: 'Plan KINE INICIO' },
   { path: '/planes/kine-10', name: 'Plan Kine 10' },
-  { path: '/planes/evaluacion-postural', name: 'Evaluación postural' },
-  { path: '/planes/evaluacion-deportiva', name: 'Evaluación deportiva' },
-  { path: '/planes/evaluacion-nutricional', name: 'Evaluación nutricional' },
   { path: '/servicios-sueltos', name: 'Servicios sueltos' },
   { path: '/tests', name: 'Tests interactivos' },
   { path: '/orientador', name: 'Orientador' },
@@ -40,11 +37,10 @@ test('all WhatsApp links use wa.me with correct phone', async ({ page }) => {
 test('Filtros de planes en la home ocultan/muestran cards', async ({ page }) => {
   await page.goto('/');
   const total = await page.locator('[data-plan-item]').count();
-  expect(total).toBe(6);
-  await page.locator('[data-plan-filtro][data-cat="evaluaciones"]').click();
-  const visibles = await page.locator('[data-plan-item]:visible').count();
-  expect(visibles).toBe(3);
+  expect(total).toBe(3);
+  await expect(page.locator('[data-plan-filtro][data-cat="evaluaciones"]')).toHaveCount(0);
+  await page.locator('[data-plan-filtro][data-cat="osteopatia"]').click();
+  await expect(page.locator('[data-plan-item]:visible')).toHaveCount(1);
   await page.locator('[data-plan-filtro][data-cat="all"]').click();
-  const visiblesTodos = await page.locator('[data-plan-item]:visible').count();
-  expect(visiblesTodos).toBe(6);
+  await expect(page.locator('[data-plan-item]:visible')).toHaveCount(3);
 });

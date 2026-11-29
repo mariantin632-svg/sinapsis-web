@@ -17,6 +17,22 @@
 
 # /packs se dio de baja el 31/10/2026: eran 11 packs con precios de mayo fuera del
 # Sistema de Planes 2026. El 301 manda lo que Google tenga indexado al catálogo vigente.
+# Evaluaciones fuera del catálogo web el 29/11/2026.
+[[redirects]]
+  from = "/planes/evaluacion-postural"
+  to = "/planes"
+  status = 302
+
+[[redirects]]
+  from = "/planes/evaluacion-deportiva"
+  to = "/planes"
+  status = 302
+
+[[redirects]]
+  from = "/planes/evaluacion-nutricional"
+  to = "/planes"
+  status = 302
+
 [[redirects]]
   from = "/packs"
   to = "/planes"

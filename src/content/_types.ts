@@ -68,7 +68,11 @@ export interface Plan {
 export interface ServicioSuelto {
   slug: string;
   nombre: string;
-  modalidades: { tipo: 'presencial' | 'online' | 'domicilio'; precio: number }[];
+  modalidades: {
+    tipo: 'presencial' | 'online' | 'domicilio';
+    precio: number;
+    etiqueta?: string;     // pisa el nombre de la modalidad (ej. "2 zonas")
+  }[];
   descripcion?: string;
   nota?: string;
 }
