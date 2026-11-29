@@ -25,7 +25,7 @@ export interface Sitio {
   };
   google_reviews: {
     rating: number;        // 4.9
-    count: number;         // 64
+    count: number;         // respaldo si no responde Google
     url: string;           // link a Google Maps reviews
   };
 }

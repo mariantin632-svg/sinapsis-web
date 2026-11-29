@@ -123,9 +123,9 @@ const instagramUrl = sitio.contacto.instagram_url;
       <div class="flex flex-col gap-[3px]">
         <div class="flex items-center gap-1.5">
           <span class="text-sn-sage text-[15px] tracking-[1px]">★★★★★</span>
-          <span class="text-white font-bold text-base font-display">{sitio.google_reviews.rating}</span>
+          <span class="text-white font-bold text-base font-display" data-resenas-rating>{sitio.google_reviews.rating}</span>
         </div>
-        <span class="text-xs text-white/60">{sitio.google_reviews.count} reseñas en Google</span>
+        <span class="text-xs text-white/60"><span data-resenas-count>{sitio.google_reviews.count}</span> reseñas en Google Maps</span>
       </div>
       <div class="w-px h-[34px] bg-white/20"></div>
       <div class="flex flex-col gap-[3px]">

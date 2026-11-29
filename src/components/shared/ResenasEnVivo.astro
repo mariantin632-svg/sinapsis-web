@@ -1,0 +1,17 @@
+---
+// Reemplaza los valores fijos de [data-resenas-rating] y [data-resenas-count] por los de Google.
+// Solo se activa si el build tiene la clave: sin ella no hay nada que consultar.
+const activo = Boolean(process.env.GOOGLE_PLACES_API_KEY);
+---
+{activo && (
+  <script is:inline>
+    fetch('/.netlify/functions/resenas')
+      .then((r) => (r.status === 200 ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        document.querySelectorAll('[data-resenas-rating]').forEach((el) => { el.textContent = d.rating.toFixed(1); });
+        document.querySelectorAll('[data-resenas-count]').forEach((el) => { el.textContent = String(d.count); });
+      })
+      .catch(() => {});
+  </script>
+)}
