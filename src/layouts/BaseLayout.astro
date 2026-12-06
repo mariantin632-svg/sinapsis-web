@@ -11,6 +11,7 @@ import Nav from '../components/layout/Nav.astro';
 import Footer from '../components/layout/Footer.astro';
 import ChatWidget from '../components/layout/ChatWidget.astro';
 import SEO from '../components/shared/SEO.astro';
+import Analytics from '../components/shared/Analytics.astro';
 
 interface Props {
   title: string;
@@ -33,6 +34,7 @@ const { title, description, image, noindex, hideNav } = Astro.props;
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <SEO title={title} description={description} image={image} noindex={noindex} />
+    <Analytics />
   </head>
   <body class="min-h-screen flex flex-col">
     {!hideNav && <Nav />}

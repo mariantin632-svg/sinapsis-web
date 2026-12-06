@@ -438,6 +438,8 @@ const turnitoUrl = sitio.turnito?.hub ?? '';
 
       pasoWrap.classList.add('hidden');
       resultado.classList.remove('hidden');
+      // Analytics: solo la categoría de derivación, nunca las respuestas.
+      (window as any).snTrack?.('orientador_completado', { resultado: r.camino });
     }
 
     /**

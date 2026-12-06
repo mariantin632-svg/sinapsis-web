@@ -1,0 +1,55 @@
+---
+// Google Analytics 4 (propiedad G-NN4D0S3WKM, alta 06/12/2026).
+//
+// - Carga SOLO en el dominio de producción: los tests (localhost) y las deploy
+//   previews de Netlify no mandan visitas, así no ensucian los datos.
+// - Eventos clave, por delegación de clics (cubre links armados en build y los que
+//   arma el orientador en el navegador):
+//     click_whatsapp       → cualquier link a wa.me / api.whatsapp.com
+//     click_reservar_turno → cualquier link a turnito
+//     orientador_completado → lo dispara Orientador.astro con el tipo de derivación
+// - Nunca se mandan las respuestas del orientador ni de los tests: solo la
+//   categoría del resultado. Si esto cambia, actualizar /privacidad el mismo día.
+const GA_ID = 'G-NN4D0S3WKM';
+---
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    var host = location.hostname;
+    if (host !== 'sinapsiskinesio.com.ar' && host !== 'www.sinapsiskinesio.com.ar') {
+      window.snTrack = function () {};
+      return;
+    }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+
+    window.snTrack = function (evento, params) {
+      window.gtag('event', evento, params || {});
+    };
+
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.href || '';
+      var evento = null;
+      if (/(^|\/\/)(wa\.me|api\.whatsapp\.com)\//.test(href)) evento = 'click_whatsapp';
+      else if (/\/\/turnito\.app\//.test(href)) evento = 'click_reservar_turno';
+      if (!evento) return;
+      window.snTrack(evento, {
+        link_text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+        ubicacion: a.closest('header, nav') ? 'header'
+          : a.closest('footer') ? 'footer'
+          : a.closest('[data-orientador]') ? 'orientador'
+          : a.closest('[data-chat-panel]') ? 'chat'
+          : 'contenido',
+      });
+    }, { capture: true });
+  })();
+</script>

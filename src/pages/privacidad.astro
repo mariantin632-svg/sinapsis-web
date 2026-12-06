@@ -4,7 +4,7 @@ import sitio from '../content/sitio.json';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 
 // Fecha de última revisión del texto. Actualizar a mano cuando cambie el contenido.
-const actualizado = '6 de septiembre de 2026';
+const actualizado = '6 de diciembre de 2026';
 
 const mailContacto = 'martinniro@outlook.com';
 const mailtoHref = 'mailto:' + mailContacto;
@@ -51,9 +51,9 @@ const fuerte = 'font-semibold text-gray-900';
     <div class="bg-sn-sage/15 border border-sn-sage/40 rounded-2xl p-6 mb-12">
       <h2 class="m-0 mb-3 font-display font-semibold text-[17px] text-sn-violet">En dos líneas</h2>
       <p class="m-0 text-[14.5px] leading-relaxed text-gray-700">
-        Este sitio no te rastrea: no tiene cookies, ni analítica, ni formularios. Los
-        datos que sí tenemos son los que nos das cuando te atendés o nos escribís, y
-        los usamos para atenderte. <strong class={fuerte}>No los vendemos ni los cedemos
+        Este sitio mide sus visitas con Google Analytics, sin identificarte, y no tiene
+        formularios ni píxeles de publicidad. Los datos que sí tenemos son los que nos
+        das cuando te atendés o nos escribís, y los usamos para atenderte. <strong class={fuerte}>No los vendemos ni los cedemos
         con fines publicitarios.</strong>
       </p>
     </div>
@@ -77,11 +77,20 @@ const fuerte = 'font-semibold text-gray-900';
 
     <h3 class={h3}>Navegar este sitio</h3>
     <p class={parrafo}>
-      Ninguno. <strong class={fuerte}>sinapsiskinesio.com.ar no usa cookies, no tiene
-      herramientas de analítica ni píxeles de publicidad, y no tiene formularios.</strong>
+      Ninguno que te identifique. <strong class={fuerte}>sinapsiskinesio.com.ar no tiene
+      formularios ni píxeles de publicidad.</strong> Usamos <strong class={fuerte}>Google
+      Analytics</strong> para saber cuánta gente visita el sitio, qué páginas lee y si
+      toca los botones para escribirnos por WhatsApp o sacar turno. Para eso Google guarda
+      cookies en tu navegador y recibe datos técnicos de la visita (páginas vistas,
+      dispositivo, ciudad aproximada); nosotros vemos solo números agregados, nunca quién
+      sos. Si no querés que te midan, podés bloquear las cookies en tu navegador o
+      instalar el <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" class={enlace}>complemento de inhabilitación de Google Analytics</a>.
+    </p>
+    <p class={parrafo}>
       El orientador de pacientes y los tests de la sección Tests funcionan enteramente
-      dentro de tu navegador: las respuestas que marcás no se envían a ningún servidor,
-      no quedan guardadas y desaparecen al cerrar la página. El servidor donde está
+      dentro de tu navegador: las respuestas que marcás no se envían a ningún servidor
+      —tampoco a Google Analytics, que solo registra que el orientador se completó y el
+      tipo de recomendación— y desaparecen al cerrar la página. El servidor donde está
       alojado el sitio (Netlify) registra datos técnicos de las visitas, como cualquier
       servidor web, según su propia política.
     </p>
