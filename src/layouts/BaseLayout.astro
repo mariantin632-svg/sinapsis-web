@@ -12,6 +12,8 @@ import Footer from '../components/layout/Footer.astro';
 import ChatWidget from '../components/layout/ChatWidget.astro';
 import SEO from '../components/shared/SEO.astro';
 import Analytics from '../components/shared/Analytics.astro';
+import FranjaNavidad from '../components/navidad/FranjaNavidad.astro';
+import { SCRIPT_TEMPORADA } from '../lib/temporada';
 
 interface Props {
   title: string;
@@ -28,6 +30,7 @@ const { title, description, image, noindex, hideNav } = Astro.props;
 <html lang="es-AR">
   <head>
     <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline set:html={SCRIPT_TEMPORADA}></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -37,6 +40,7 @@ const { title, description, image, noindex, hideNav } = Astro.props;
     <Analytics />
   </head>
   <body class="min-h-screen flex flex-col">
+    <FranjaNavidad />
     {!hideNav && <Nav />}
     <main class="flex-1">
       <slot />

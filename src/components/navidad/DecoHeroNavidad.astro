@@ -1,0 +1,62 @@
+---
+/* Decoración del hero en temporada: guirnalda de luces arriba y nieve leve.
+   Va dentro del hero (posición absoluta), debajo del header y del texto.
+   Todo es .nv-only: fuera de temporada no se ve ni ocupa nada. */
+
+// Pseudoaleatorio con semilla fija: la nieve sale igual en cada build (sin saltos entre deploys).
+let semilla = 20261208;
+const azar = () => {
+  semilla = (semilla * 1664525 + 1013904223) % 4294967296;
+  return semilla / 4294967296;
+};
+
+const copos = Array.from({ length: 34 }, () => ({
+  left: (azar() * 100).toFixed(2),
+  size: (2 + azar() * 3.5).toFixed(1),
+  dur: (11 + azar() * 13).toFixed(1),
+  delay: (-azar() * 24).toFixed(1),
+  op: (0.3 + azar() * 0.5).toFixed(2),
+  deriva: Math.round(-30 + azar() * 70),
+}));
+
+// Guirnalda: 4 festones (curvas cuadráticas) en un viewBox 100×40 estirado al ancho.
+// Con el control en el medio, x avanza lineal con t y y = 4 + 88·t·(1−t).
+const FESTONES = 4;
+const ANCHO = 100 / FESTONES;
+const path = Array.from({ length: FESTONES }, (_, i) => {
+  const x0 = i * ANCHO;
+  return `${i === 0 ? `M${x0} 4` : ''} Q${x0 + ANCHO / 2} 48 ${x0 + ANCHO} 4`;
+}).join(' ');
+
+const COLORES = ['#D4A030', '#96c2b9', '#ffffff'];
+const luces = Array.from({ length: FESTONES }, (_, i) =>
+  [0.2, 0.5, 0.8].map((t, j) => ({
+    x: (i * ANCHO + t * ANCHO).toFixed(2),
+    y: (4 + 88 * t * (1 - t)).toFixed(1),
+    color: COLORES[(i * 3 + j) % COLORES.length],
+    delay: (((i * 3 + j) * 0.37) % 2.4).toFixed(2),
+  })),
+).flat();
+---
+<div class="nv-only absolute inset-0 z-[2] pointer-events-none overflow-hidden" aria-hidden="true" data-nv-deco-hero>
+  <!-- nieve -->
+  {copos.map((c) => (
+    <span
+      class="nv-copo"
+      style={`left:${c.left}%;width:${c.size}px;height:${c.size}px;opacity:${c.op};animation-duration:${c.dur}s;animation-delay:${c.delay}s;--nv-deriva:${c.deriva}px;`}
+    ></span>
+  ))}
+
+  <!-- guirnalda de luces -->
+  <div class="absolute top-0 inset-x-0 h-10">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path d={path} fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+    </svg>
+    {luces.map((l) => (
+      <span
+        class="nv-luz absolute block w-[7px] h-[10px] rounded-full -translate-x-1/2"
+        style={`left:${l.x}%;top:${l.y}px;background:${l.color};box-shadow:0 0 10px 2px ${l.color}88;animation-delay:${l.delay}s;`}
+      ></span>
+    ))}
+  </div>
+</div>

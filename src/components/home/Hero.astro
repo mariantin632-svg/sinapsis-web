@@ -4,6 +4,8 @@ import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import Icon from '../shared/Icon.astro';
 import NavPill from '../layout/NavPill.astro';
 import Logo3D from '../layout/Logo3D.astro';
+import DecoHeroNavidad from '../navidad/DecoHeroNavidad.astro';
+import EstrellaLogo from '../navidad/EstrellaLogo.astro';
 import { todos as anchors } from '../../lib/menu';
 
 const turnitoUrl = sitio.turnito?.hub ?? '#';
@@ -33,11 +35,13 @@ const instagramUrl = sitio.contacto.instagram_url;
   <div class="absolute inset-0 z-[1]" style="background: linear-gradient(90deg, rgba(13,8,41,0.94) 0%, rgba(31,15,72,0.80) 42%, rgba(31,15,72,0.32) 78%, rgba(150,194,185,0.08) 100%);"></div>
   <div class="absolute inset-0 z-[1]" style="background: linear-gradient(180deg, rgba(13,8,41,0.5) 0%, rgba(13,8,41,0) 26%, rgba(13,8,41,0) 60%, rgba(13,8,41,0.7) 100%);"></div>
   <div class="absolute inset-0 z-[1] opacity-[0.045] pattern-cross"></div>
+  <DecoHeroNavidad />
 
   <!-- header integrado -->
   <header class="relative z-20 max-w-[1200px] mx-auto px-6 py-[22px] flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center shrink-0" aria-label="Sinapsis — inicio">
+    <a href="/" class="relative flex items-center shrink-0" aria-label="Sinapsis — inicio">
       <Logo3D variante="barra" class="h-[38px]" />
+      <EstrellaLogo />
     </a>
     <NavPill variant="home" />
     <div class="hidden xl:flex items-center gap-3 shrink-0">
@@ -96,7 +100,8 @@ const instagramUrl = sitio.contacto.instagram_url;
   <div class="relative z-10 max-w-[1200px] mx-auto px-6 pt-[30px] pb-[70px] flex flex-col justify-center min-h-[calc(100vh-84px)]">
     <div class="inline-flex items-center gap-[9px] self-start px-[15px] py-2 rounded-full border border-sn-sage/40 bg-sn-sage/10 mb-[26px]">
       <span class="dot-pulse w-2 h-2 rounded-full bg-sn-sage"></span>
-      <span class="text-xs font-medium tracking-[0.3px] text-white/90">Turnos abiertos esta semana</span>
+      <span class="nv-hide text-xs font-medium tracking-[0.3px] text-white/90">Turnos abiertos esta semana</span>
+      <span class="nv-only text-xs font-medium tracking-[0.3px] text-white/90">Felices fiestas · turnos abiertos</span>
     </div>
     <p class="m-0 mb-[18px] text-[13px] font-medium tracking-[2px] uppercase text-sn-sage">Kinesiología · Osteopatía · Traumatología · Nutrición</p>
     <h1 class="m-0 font-display font-medium text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.9] tracking-[-0.03em] text-white">

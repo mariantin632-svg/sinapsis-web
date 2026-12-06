@@ -1,0 +1,48 @@
+---
+/* Tarjeta de saludo de fiestas en la home, justo después del hero.
+   Ilustración generada con IA (Canva) en la paleta de la marca; master en
+   UNIVERSO SINAPSIS › 06 — WEB SINAPSIS › Imágenes › navidad. */
+import sitio from '../../content/sitio.json';
+import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import Icon from '../shared/Icon.astro';
+
+const whatsappUrl = buildWhatsAppUrl({
+  phone: sitio.contacto.whatsapp,
+  text: 'Hola! Quería consultar los horarios de las fiestas.',
+});
+---
+<section class="nv-only px-6 py-16 md:py-20" aria-labelledby="nv-saludo-titulo" data-nv-saludo>
+  <div class="max-w-[1000px] mx-auto rounded-[28px] overflow-hidden bg-[#f3f3ff] border border-sn-violet/10 shadow-[0_20px_60px_rgba(31,15,72,0.10)] grid md:grid-cols-[1fr_1.25fr] items-center">
+    <div class="flex justify-center px-10 pt-10 md:py-10">
+      <img
+        src="/navidad/arbol-bandas.webp"
+        alt="Árbol de Navidad armado con bandas elásticas de ejercicio y una pesa rusa como base, con una estrella dorada arriba"
+        width="620"
+        height="803"
+        loading="lazy"
+        decoding="async"
+        class="w-full max-w-[260px] md:max-w-[300px] h-auto mix-blend-multiply"
+      />
+    </div>
+    <div class="px-8 pb-10 md:py-12 md:pr-14 md:pl-2 text-center md:text-left">
+      <p class="m-0 mb-3 text-[13px] font-semibold tracking-[2px] uppercase text-sn-sage-dark">Felices fiestas</p>
+      <h2 id="nv-saludo-titulo" class="m-0 font-display font-medium text-[clamp(2rem,4.5vw,3rem)] leading-[1.05] tracking-[-0.02em] text-sn-violet">
+        Gracias por este 2026.
+      </h2>
+      <p class="mt-5 mb-0 text-[17px] leading-relaxed text-sn-deep/80">
+        Este año acompañamos muchísimos procesos de recuperación, y cada paciente nos dejó algo.
+        Les deseamos unas fiestas tranquilas, con los suyos, y un 2027 en movimiento.
+      </p>
+      <p class="mt-4 mb-0 font-display font-medium text-sn-violet">— El equipo de Sinapsis</p>
+      <div class="mt-7 pt-6 border-t border-sn-violet/10 flex flex-col md:flex-row md:items-center gap-3">
+        <p class="m-0 text-sm text-sn-deep/70">Los días y horarios de las fiestas los publicamos en nuestro WhatsApp.</p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener"
+          class="self-center md:self-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-sn-violet/20 text-sn-violet text-sm font-medium hover:bg-sn-violet hover:text-white transition"
+        ><Icon name="whatsapp" /> Consultar</a>
+      </div>
+    </div>
+  </div>
+</section>

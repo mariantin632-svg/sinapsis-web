@@ -4,6 +4,7 @@ import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import Icon from '../shared/Icon.astro';
 import NavPill from './NavPill.astro';
 import Logo3D from './Logo3D.astro';
+import EstrellaLogo from '../navidad/EstrellaLogo.astro';
 import { todos as links } from '../../lib/menu';
 
 const whatsappUrl = buildWhatsAppUrl({
@@ -17,8 +18,9 @@ const instagramUrl = sitio.contacto.instagram_url;
 <nav class="sticky top-0 z-50 bg-sn-ink border-b border-white/10">
   <div class="absolute inset-0 opacity-[0.045] pattern-cross pointer-events-none"></div>
   <div class="relative max-w-[1200px] mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center shrink-0" aria-label="Sinapsis — inicio">
+    <a href="/" class="relative flex items-center shrink-0" aria-label="Sinapsis — inicio">
       <Logo3D variante="barra" class="h-[34px] md:h-[38px]" />
+      <EstrellaLogo />
     </a>
 
     <NavPill variant="interior" />

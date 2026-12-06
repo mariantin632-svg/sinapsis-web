@@ -77,3 +77,33 @@ body {
 .pattern-cross {
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g fill="none" stroke="%23ffffff" stroke-width="1.5"><path d="M16 10v12M10 16h12"/></g></svg>');
 }
+
+/* ── Temporada navideña (src/lib/temporada.ts) ──────────────────────────────
+   El script del <head> pone `navidad` en <html> del 8/12 al 6/1. Lo festivo
+   (.nv-only) no existe fuera de esa clase; lo que se reemplaza (.nv-hide) se
+   oculta dentro de ella. */
+html:not(.navidad) .nv-only { display: none !important; }
+html.navidad .nv-hide { display: none !important; }
+html.navidad-sin-franja .nv-franja { display: none !important; }
+
+@keyframes nv-caer {
+  0%   { transform: translate3d(0, -10vh, 0); }
+  100% { transform: translate3d(var(--nv-deriva, 20px), 110vh, 0); }
+}
+@keyframes nv-titilar {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+.nv-copo {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+  will-change: transform;
+  animation: nv-caer linear infinite;
+}
+.nv-luz { animation: nv-titilar 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-copo, .nv-luz { animation: none; }
+  .nv-copo { display: none; }
+}

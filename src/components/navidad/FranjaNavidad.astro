@@ -1,0 +1,36 @@
+---
+/* Franja de saludo arriba de todo, solo en temporada (ver src/lib/temporada.ts).
+   El visitante la puede cerrar; vuelve la temporada siguiente. */
+---
+<div
+  class="nv-only nv-franja relative z-[60] bg-sn-deep text-white"
+  role="region"
+  aria-label="Saludo de fiestas"
+  data-nv-franja
+>
+  <div class="max-w-[1200px] mx-auto px-10 py-2 flex items-center justify-center gap-2 text-center text-[13px] leading-snug">
+    <span class="nv-luz text-accent-gold" aria-hidden="true">✦</span>
+    <p class="m-0">
+      <span class="font-semibold text-sn-sage">Felices fiestas.</span>
+      Gracias por elegirnos este 2026, de parte de todo el equipo de Sinapsis.
+    </p>
+    <span class="nv-luz text-accent-gold hidden sm:inline" aria-hidden="true" style="animation-delay:1.2s">✦</span>
+  </div>
+  <button
+    type="button"
+    data-nv-cerrar
+    aria-label="Cerrar saludo"
+    class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-white/60 hover:text-white hover:bg-white/10 text-lg leading-none cursor-pointer bg-transparent border-none"
+  >×</button>
+</div>
+
+<script>
+  import { CLAVE_FRANJA_CERRADA, temporadaDe } from '../../lib/temporada';
+
+  document.querySelector('[data-nv-cerrar]')?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(CLAVE_FRANJA_CERRADA, String(temporadaDe(new Date())));
+    } catch {}
+    document.documentElement.classList.add('navidad-sin-franja');
+  });
+</script>
